@@ -1,0 +1,48 @@
+#include <iostream>
+
+// Method 1: Iterative approach using a loop
+// Time Complexity: O(n) | Space Complexity: O(1)
+unsigned long long factorialIterative(int n) {
+    unsigned long long result = 1;
+    
+    for (int i = 1; i <= n; ++i) {
+        result *= i;
+    }
+    
+    return result;
+}
+
+// Method 2: Recursive approach using function self-calls
+// Time Complexity: O(n) | Space Complexity: O(n) due to stack memory
+unsigned long long factorialRecursive(int n) {
+    // Base case: factorial of 0 or 1 is 1
+    if (n <= 1) {
+        return 1;
+    }
+    // Recursive case: n! = n * (n - 1)!
+    return n * factorialRecursive(n - 1);
+}
+
+int main() {
+    int number;
+
+    std::cout << "Enter a positive integer: ";
+    std::cin >> number;
+
+    // Error handling for negative input
+    if (number < 0) {
+        std::cout << "Error: Factorial of a negative number doesn't exist." << std::endl;
+        return 1;
+    } 
+    // Input limit constraint for standard 64-bit integers
+    else if (number > 20) {
+        std::cout << "Error: Result too large to handle. Please enter a number 20 or less." << std::endl;
+        return 1;
+    }
+
+    // Call and display both methods
+    std::cout << "Factorial using Iteration: " << factorialIterative(number) << std::endl;
+    std::cout << "Factorial using Recursion: " << factorialRecursive(number) << std::endl;
+
+    return 0;
+}
